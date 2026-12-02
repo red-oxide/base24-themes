@@ -26,13 +26,20 @@ small library of format converters and a module for NixOS and Home Manager.
   gallery cards).
 - **Application colors**: `apps.kitty`, `apps.fish`, `apps.starship`,
   `apps.bat`, `apps.eza`, `apps.ripgrep`, `apps.git`, `apps.imv`,
-  `apps.macchina`, `apps.helix`, `apps.zathura`, `apps.mpv`, `apps.yazi` and
-  `apps.niri` give each program's color settings as a Nix attrset, and
-  `wrapperModules.<app>` (all but macchina) applies them to a
+  `apps.macchina`, `apps.gtksourceview`, `apps.helix`, `apps.zathura`,
+  `apps.mpv`, `apps.yazi` and `apps.niri` give each program's color settings
+  as a Nix attrset, and `wrapperModules.<app>` (all but macchina and
+  gtksourceview) applies them to a
   [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
   wrapper with one `base24.theme` option.
 - **GTK and Qt apps**: `nixosModules.toolkits` colors GTK 3, GTK 4, libadwaita,
   Qt 5 and Qt 6 apps (`base24.gtk.enable`, `base24.qt.enable`).
+- **Boot splash and recolors**: `nixosModules.plymouth` adds a Plymouth theme
+  in the theme's colors with a turning logo (`base24.plymouth.enable`),
+  `nixosModules.gtksourceview` a `base24` style scheme for GtkSourceView 3, 4
+  and 5 (`base24.gtksourceview.enable`), and `nixosModules.nixos-icons`
+  recolors the NixOS snowflake in the theme's blues and cyans
+  (`base24.nixosIcons.enable`).
 - **Validation**: themes are checked for missing or malformed colors, and
   `nix flake check` verifies every bundled theme.
 - **Module**: one module for NixOS and Home Manager that exposes the selected
@@ -85,6 +92,7 @@ nix/                 flake-parts glue, loaded automatically
   lib.nix            exports lib.base24
   module.nix         NixOS / Home Manager module
   toolkits.nix       NixOS module for GTK and Qt apps
+  recolors.nix       NixOS modules for Plymouth, GtkSourceView and nixos-icons
   wrappers.nix       exports wrapperModules
   checks.nix         turns tests/ into `nix flake check`
 tests/               one suite per area, plus shared fixtures
