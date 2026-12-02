@@ -24,9 +24,9 @@ small library of format converters and a module for NixOS and Home Manager.
 - **Format converters**: `toYaml` (tinted-theming scheme format), `toJson`,
   `toScss`, `toQml`, `toSvg` (the palette preview images) and `toCardSvg` (the
   gallery cards).
-- **Application colors**: `apps.kitty`, `apps.helix`, `apps.zathura`,
-  `apps.mpv`, `apps.yazi` and `apps.niri` give each program's color settings as
-  a Nix attrset, and `wrapperModules.<app>` applies them to a
+- **Application colors**: `apps.kitty`, `apps.fish`, `apps.starship`,
+  `apps.helix`, `apps.zathura`, `apps.mpv`, `apps.yazi` and `apps.niri` give each
+  program's color settings as a Nix attrset, and `wrapperModules.<app>` applies them to a
   [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
   wrapper with one `base24.theme` option.
 - **GTK and Qt apps**: `nixosModules.toolkits` colors GTK 3, GTK 4, libadwaita,
