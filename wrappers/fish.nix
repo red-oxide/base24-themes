@@ -8,7 +8,9 @@
 {
   apply = theme: _: {
     configFile.content = lib.mkAfter (
-      lib.concatLines (lib.mapAttrsToList (name: value: "set -g ${name} ${value}") (base24.apps.fish theme))
+      lib.concatLines (
+        lib.mapAttrsToList (name: value: "set -g ${name} ${value}") (base24.apps.fish theme)
+      )
     );
   };
 }
