@@ -11,25 +11,25 @@
     let
       inherit (inputs.nixpkgs) lib;
 
-      config =
-        (inputs.nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            inputs.self.nixosModules.plymouth
-            inputs.self.nixosModules.gtksourceview
-            inputs.self.nixosModules.nixos-icons
-            {
-              boot.isContainer = true;
-              system.stateVersion = "26.05";
-              base24 = {
-                theme = "harbor-light";
-                plymouth.enable = true;
-                gtksourceview.enable = true;
-                nixosIcons.enable = true;
-              };
-            }
-          ];
-        }).config;
+      nixos = inputs.nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          inputs.self.nixosModules.plymouth
+          inputs.self.nixosModules.gtksourceview
+          inputs.self.nixosModules.nixos-icons
+          {
+            boot.isContainer = true;
+            system.stateVersion = "26.05";
+            base24 = {
+              theme = "harbor-light";
+              plymouth.enable = true;
+              gtksourceview.enable = true;
+              nixosIcons.enable = true;
+            };
+          }
+        ];
+      };
+      inherit (nixos) config;
 
       c = inputs.self.lib.base24.getColors inputs.self.lib.base24.themes.harbor-light;
       plymouthTheme = builtins.head config.boot.plymouth.themePackages;
