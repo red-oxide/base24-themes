@@ -25,3 +25,9 @@ SPDX-FileCopyrightText  = "tack contributors <https://github.com/manic-systems/t
 SPDX-License-Identifier = "EUPL-1.2"
 path                    = [".tack/default.nix"]
 precedence              = "aggregate"
+
+# The icon, exported from assets/icon.svg.
+[[annotations]]
+SPDX-FileCopyrightText  = "2026 Chris Palmer <chris@red-oxide.org>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+path                    = ["assets/icon-512.png"]
