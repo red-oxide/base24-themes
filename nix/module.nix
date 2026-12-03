@@ -57,7 +57,7 @@ let
   # Keyed so that importing it more than once, directly and through
   # nixosModules.toolkits, declares its options only once.
   keyed = {
-    key = "base24-themes#base24";
+    key = "twinight#base24";
     imports = [ module ];
   };
 in

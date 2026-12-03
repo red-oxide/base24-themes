@@ -28,7 +28,7 @@ nixpkgs = "nixpkgs"
 # alice = "ssh-ed25519 AAAA..."
 
 # default fetch_mode for fetch pins ("eval" or "build")
-# recomposable: a tack project pinning base24-themes may override these pins.
+# recomposable: a tack project pinning twinight may override these pins.
 [tack]
 recomposable = true
 

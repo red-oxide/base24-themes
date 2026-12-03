@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
 # SPDX-License-Identifier: MIT
 
-# The base24-themes library. Pure: it needs only a nixpkgs `lib`, so it works
+# The twinight library. Pure: it needs only a nixpkgs `lib`, so it works
 # with or without flakes:
 #
-#   base24 = import "${base24-themes}/lib" { inherit (pkgs) lib; };
+#   base24 = import "${twinight}/lib" { inherit (pkgs) lib; };
 #
 # The flake exposes the same attrset as `lib.base24`.
 { lib }:

@@ -12,7 +12,7 @@ and the gallery page (`lib.base24.gallery`). It is system-independent.
 
 ```nix
 let
-  base24 = inputs.base24-themes.lib.base24;
+  base24 = inputs.twinight.lib.base24;
   theme = base24.themes.birdland;
 in
 {
@@ -41,7 +41,7 @@ it, for example `singleton Theme 1.0 Theme.qml`.
 The library needs only a nixpkgs `lib`, so it also works without flakes:
 
 ```nix
-base24 = import "${base24-themes-source}/lib" { inherit (pkgs) lib; };
+base24 = import "${twinight-source}/lib" { inherit (pkgs) lib; };
 ```
 
 ## Defining your own theme
@@ -108,7 +108,7 @@ The same module is exported as `nixosModules.default` and `homeModules.default`
 
 ```nix
 { inputs, config, ... }: {
-  imports = [ inputs.base24-themes.homeModules.default ];
+  imports = [ inputs.twinight.homeModules.default ];
 
   base24.theme = "birdland";
   # or: base24.customTheme = { base00 = "181818"; ... };
@@ -167,7 +167,7 @@ wrapper. Import it and pick a theme:
 ```nix
 inputs.nix-wrapper-modules.wrappers.kitty.wrap {
   inherit pkgs;
-  imports = [ inputs.base24-themes.wrapperModules.kitty ];
+  imports = [ inputs.twinight.wrapperModules.kitty ];
   base24.theme = "birdland"; # or an attrset of base00–base17
   base24.opacity = 0.95;     # kitty and zathura
 }
@@ -182,8 +182,8 @@ Without flakes, import them from `wrappers/` the way you import `lib/`:
 
 ```nix
 let
-  base24 = import "${base24-themes}/lib" { inherit (pkgs) lib; };
-  wrappers = import "${base24-themes}/wrappers" { inherit (pkgs) lib; inherit base24; };
+  base24 = import "${twinight}/lib" { inherit (pkgs) lib; };
+  wrappers = import "${twinight}/wrappers" { inherit (pkgs) lib; inherit base24; };
 in
 wrappers.kitty
 ```
@@ -196,7 +196,7 @@ imports `nixosModules.default`, so it uses the same `base24.theme`.
 
 ```nix
 { inputs, ... }: {
-  imports = [ inputs.base24-themes.nixosModules.toolkits ];
+  imports = [ inputs.twinight.nixosModules.toolkits ];
 
   base24 = {
     theme = "birdland";

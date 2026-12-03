@@ -75,11 +75,11 @@ rec {
       extended = builtins.mapAttrs (name: source: lowered.${name} or lowered.${source}) fallbacks;
     in
     if missing != [ ] then
-      throw "base24-themes: missing Base16 colors: ${lib.concatStringsSep ", " missing}"
+      throw "twinight: missing Base16 colors: ${lib.concatStringsSep ", " missing}"
     else if invalid != [ ] then
-      throw "base24-themes: invalid hex colors (expected 6 hex digits, no '#'): ${lib.concatStringsSep ", " (map describe invalid)}"
+      throw "twinight: invalid hex colors (expected 6 hex digits, no '#'): ${lib.concatStringsSep ", " (map describe invalid)}"
     else if !(builtins.elem variant variants) then
-      throw "base24-themes: invalid variant ${builtins.toJSON variant} (expected \"dark\" or \"light\")"
+      throw "twinight: invalid variant ${builtins.toJSON variant} (expected \"dark\" or \"light\")"
     else
       theme // lowered // extended;
 
@@ -90,7 +90,7 @@ rec {
     if builtins.elem name colorNames then
       (normalizeTheme theme).${name}
     else
-      throw "base24-themes: unknown color '${name}'";
+      throw "twinight: unknown color '${name}'";
 
   getColorHex = theme: name: "#${getColor theme name}";
 

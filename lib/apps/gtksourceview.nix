@@ -95,8 +95,8 @@ lib.concatLines (
   [
     ''<?xml version="1.0" encoding="UTF-8"?>''
     ''<style-scheme id="base24" name="Base24 (${(core.getMeta theme).name})" version="1.0">''
-    "  <author>base24-themes</author>"
-    "  <description>Colors from base24-themes.</description>"
+    "  <author>twinight</author>"
+    "  <description>Colors from twinight.</description>"
   ]
   ++ lib.mapAttrsToList (name: value: ''<color name="${name}" value="${value}"/>'') c
   ++ lib.mapAttrsToList style styles

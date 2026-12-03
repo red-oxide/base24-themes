@@ -7,7 +7,7 @@
 # `lib.base24.apps`. This doesn't depend on nix-wrapper-modules; the modules
 # only set the wrappers' own options. Pure, like lib/:
 #
-#   wrappers = import "${base24-themes}/wrappers" { inherit lib base24; };
+#   wrappers = import "${twinight}/wrappers" { inherit lib base24; };
 #
 # Each app file returns { extraOptions ? { }, apply }, where
 # `apply theme cfg` gives the wrapper's config once a theme is chosen
@@ -24,7 +24,7 @@ let
     default = null;
     example = "birdland";
     description = ''
-      A theme bundled with base24-themes, or a custom Base16/Base24 theme as an
+      A theme bundled with twinight, or a custom Base16/Base24 theme as an
       attrset. Null leaves the program's colors alone.
     '';
   };
