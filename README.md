@@ -3,6 +3,8 @@ SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
 SPDX-License-Identifier: MIT
 -->
 
+<p align="center"><img src="./assets/icon.svg" width="128" height="128" alt=""></p>
+
 # twinight
 
 Formerly base24-themes. Named for the twi-night doubleheader, which starts in

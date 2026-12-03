@@ -13,6 +13,11 @@ Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
 
+### Added
+
+- An icon, `assets/icon.svg` (and a 512 px PNG): a baseball half in shadow, like
+  the moon at dusk, under CC BY-SA 4.0 like the red-oxide logo.
+
 ### Changed
 
 - Renamed from base24-themes to twinight: the repo is now
