@@ -5,13 +5,20 @@ SPDX-License-Identifier: MIT
 
 # Changelog
 
-All notable changes to base24-themes are recorded here. The format is based on
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+All notable changes to twinight (formerly base24-themes) are recorded here. The
+format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Versions are CalVer, `YY.MINOR.PATCH`: the major number is the two-digit year.
 Routine flake input updates and formatting commits are left out.
 
 ## Unreleased
+
+### Changed
+
+- Renamed from base24-themes to twinight: the repo is now
+  `github:red-oxide/twinight` (GitHub redirects the old URL). The Base24 names
+  in the code, `lib.base24` and the `base24.*` options, are unchanged; only the
+  flake input's name and URL change.
 
 ### Added
 
@@ -43,7 +50,7 @@ Routine flake input updates and formatting commits are left out.
 
 ## [26.0.0] - 2026-11-22
 
-The first tagged release. Pin it with `github:red-oxide/base24-themes/v26.0.0`.
+The first tagged release. Pin it with `github:red-oxide/twinight/v26.0.0`.
 Changes before it are listed by date.
 
 ### 2026-11-22
@@ -159,4 +166,4 @@ Changes before it are listed by date.
 
 - Initial commit, released under the MIT license.
 
-[26.0.0]: https://github.com/red-oxide/base24-themes/releases/tag/v26.0.0
+[26.0.0]: https://github.com/red-oxide/twinight/releases/tag/v26.0.0

@@ -3,7 +3,10 @@ SPDX-FileCopyrightText: 2026 Chris Palmer <chris@red-oxide.org>
 SPDX-License-Identifier: MIT
 -->
 
-# base24-themes
+# twinight
+
+Formerly base24-themes. Named for the twi-night doubleheader, which starts in
+daylight and ends under the lights: every theme has a light and a dark variant.
 
 [Base24](https://github.com/tinted-theming/base24) color schemes for Nix, with a
 small library of format converters and a module for NixOS and Home Manager.
@@ -27,18 +30,18 @@ small library of format converters and a module for NixOS and Home Manager.
 - **Application colors**: `apps.kitty`, `apps.fish`, `apps.starship`,
   `apps.bat`, `apps.eza`, `apps.ripgrep`, `apps.git`, `apps.imv`,
   `apps.macchina`, `apps.gtksourceview`, `apps.helix`, `apps.zathura`,
-  `apps.mpv`, `apps.yazi` and `apps.niri` give each program's color settings
-  as a Nix attrset, and `wrapperModules.<app>` (all but macchina and
-  gtksourceview) applies them to a
+  `apps.mpv`, `apps.yazi` and `apps.niri` give each program's color settings as
+  a Nix attrset, and `wrapperModules.<app>` (all but macchina and gtksourceview)
+  applies them to a
   [nix-wrapper-modules](https://github.com/nix-community/nix-wrapper-modules)
   wrapper with one `base24.theme` option.
 - **GTK and Qt apps**: `nixosModules.toolkits` colors GTK 3, GTK 4, libadwaita,
   Qt 5 and Qt 6 apps (`base24.gtk.enable`, `base24.qt.enable`).
-- **Boot splash and recolors**: `nixosModules.plymouth` adds a Plymouth theme
-  in the theme's colors with a turning logo (`base24.plymouth.enable`),
+- **Boot splash and recolors**: `nixosModules.plymouth` adds a Plymouth theme in
+  the theme's colors with a turning logo (`base24.plymouth.enable`),
   `nixosModules.gtksourceview` a `base24` style scheme for GtkSourceView 3, 4
-  and 5 (`base24.gtksourceview.enable`), and `nixosModules.nixos-icons`
-  recolors the NixOS snowflake in the theme's blues and cyans
+  and 5 (`base24.gtksourceview.enable`), and `nixosModules.nixos-icons` recolors
+  the NixOS snowflake in the theme's blues and cyans
   (`base24.nixosIcons.enable`).
 - **Validation**: themes are checked for missing or malformed colors, and
   `nix flake check` verifies every bundled theme.
@@ -47,25 +50,23 @@ small library of format converters and a module for NixOS and Home Manager.
 
 ## Installation
 
-Add `base24-themes` as an input in your `flake.nix`:
+Add `twinight` as an input in your `flake.nix`:
 
 ```nix
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    base24-themes.url = "github:red-oxide/base24-themes";
-    base24-themes.inputs.nixpkgs.follows = "nixpkgs";
+    twinight.url = "github:red-oxide/twinight";
   };
 
-  outputs = { self, nixpkgs, base24-themes, ... }: {
+  outputs = { self, nixpkgs, twinight, ... }: {
     # Your flake outputs...
   };
 }
 ```
 
-`github:red-oxide/base24-themes` follows master. To pin a release, use its tag,
-such as `github:red-oxide/base24-themes/v26.0.0`; see the
-[changelog](./CHANGELOG.md).
+`github:red-oxide/twinight` follows master. To pin a release, use its tag, such
+as `github:red-oxide/twinight/v26.0.0`; see the [changelog](./CHANGELOG.md).
 
 ## Development
 

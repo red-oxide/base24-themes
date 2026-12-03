@@ -20,7 +20,7 @@ let
   base = config.flake.nixosModules.base24;
 
   keyed = name: module: {
-    key = "base24-themes#${name}";
+    key = "twinight#${name}";
     imports = [
       base
       module
@@ -63,7 +63,7 @@ let
         cat > $dir/base24.plymouth <<EOF
         [Plymouth Theme]
         Name=base24
-        Description=The boot splash in the base24-themes colors
+        Description=The boot splash in the twinight colors
         ModuleName=script
 
         [script]

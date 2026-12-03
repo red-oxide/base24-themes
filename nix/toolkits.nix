@@ -225,7 +225,7 @@ let
 in
 {
   flake.nixosModules.toolkits = {
-    key = "base24-themes#toolkits";
+    key = "twinight#toolkits";
     imports = [ module ];
   };
 }

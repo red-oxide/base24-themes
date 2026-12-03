@@ -22,11 +22,9 @@
       failed = builtins.attrNames (lib.filterAttrs (_: ok: !ok) results);
     in
     {
-      checks.base24-themes =
-        assert lib.assertMsg (
-          failed == [ ]
-        ) "base24-themes tests failed: ${lib.concatStringsSep ", " failed}";
-        pkgs.runCommandLocal "base24-themes-tests" { } ''
+      checks.twinight =
+        assert lib.assertMsg (failed == [ ]) "twinight tests failed: ${lib.concatStringsSep ", " failed}";
+        pkgs.runCommandLocal "twinight-tests" { } ''
           touch "$out"
         '';
     };
